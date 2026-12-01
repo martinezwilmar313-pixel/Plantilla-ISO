@@ -46,9 +46,10 @@ button:hover {
 }
 
 section > header {
-    grid-column: 1 / -1;
-    display: grid;
-    justify-items: center;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
     text-align: center;
     gap: 15px;
     margin-bottom: 30px;
@@ -63,8 +64,8 @@ section > header h2 {
 
 nav {
     background: #222;
-    display: grid;
-    grid-template-columns: 1fr auto;
+    display: flex;
+    justify-content: space-between;
     align-items: center;
     padding: 15px 10%;
 }
@@ -82,8 +83,7 @@ nav > p span {
 }
 
 nav ul {
-    display: grid;
-    grid-auto-flow: column;
+    display: flex;
     gap: 25px;
 }
 
@@ -100,11 +100,14 @@ nav a:hover {
     background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
         url("../assest/images/hero.jpg") center / cover no-repeat #444;
     color: #fff;
-    display: grid;
-    grid-template-columns: 1.4fr 1fr;
+    display: flex;
     gap: 60px;
     align-items: center;
     padding: 70px 10% 90px;
+}
+
+.bloque-1 .mini-1 {
+    flex: 1.4;
 }
 
 .bloque-1 h1 {
@@ -140,11 +143,12 @@ nav a:hover {
     border-color: var(--naranja);
 }
 
-/* tarjeta */
 .bloque-1 .mini-2 {
+    flex: 1;
     background: #fff;
     color: #666;
-    display: grid;
+    display: flex;
+    flex-direction: column;
     padding-top: 25px;
 }
 
@@ -158,7 +162,8 @@ nav a:hover {
 
 .bloque-1 .mini-3,
 .bloque-1 .mini-4 {
-    display: grid;
+    display: flex;
+    flex-direction: column;
     gap: 2px;
     padding: 15px 25px;
     border-bottom: 1px solid #eee;
@@ -180,8 +185,7 @@ nav a:hover {
 }
 
 .bloque-2 {
-    display: grid;
-    grid-template-columns: 1fr 2fr;
+    display: flex;
     gap: 30px;
     align-items: center;
     padding: 25px 10%;
@@ -193,11 +197,16 @@ nav a:hover {
     font-size: 16px;
 }
 
+.bloque-2 .mini-1 {
+    flex: 1;
+}
+
 .bloque-2 .mini-1 p {
     font-size: 12px;
 }
 
 .bloque-2 .mini-2 {
+    flex: 2;
     display: grid;
     grid-template-columns: repeat(5, 1fr);
     gap: 10px;
@@ -205,7 +214,8 @@ nav a:hover {
 }
 
 .bloque-2 .mini-2 a {
-    display: grid;
+    display: flex;
+    flex-direction: column;
     color: #bbb;
 }
 
@@ -223,11 +233,15 @@ nav a:hover {
 
 .bloque-3 {
     background: var(--gris);
-    display: grid;
-    grid-template-columns: 150px 1fr 1fr;
+    display: flex;
     gap: 50px;
     align-items: center;
     padding: 90px 10%;
+}
+
+.bloque-3 .mini-1 {
+    width: 150px;
+    flex: none;
 }
 
 .bloque-3 .mini-1 li {
@@ -245,9 +259,11 @@ nav a:hover {
 }
 
 .bloque-3 .mini-2 {
-    display: grid;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
     gap: 15px;
-    justify-items: start;
 }
 
 .bloque-3 h2 {
@@ -260,24 +276,27 @@ nav a:hover {
 }
 
 .bloque-3 > img {
-    width: 100%;
+    flex: 1;
+    min-width: 0;
 }
 
 .bloque-4 {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
+    display: flex;
     gap: 80px;
     align-items: center;
     padding: 90px 10%;
 }
 
 .bloque-4 > img {
-    width: 100%;
+    flex: 1;
+    min-width: 0;
     box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
 }
 
 .bloque-4 .mini-1 {
-    display: grid;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
     gap: 20px;
 }
 
@@ -294,17 +313,23 @@ nav a:hover {
 
 .bloque-4 .mini-2,
 .bloque-4 .mini-3 {
-    display: grid;
-    grid-template-columns: 40px 1fr;
-    gap: 15px;
+    display: flex;
+    gap: 17px;
+}
+
+.bloque-4 .mini-2 div,
+.bloque-4 .mini-3 div {
+    flex: 1;
 }
 
 .bloque-4 .mini-2 span,
 .bloque-4 .mini-3 span {
     width: 38px;
     height: 38px;
-    display: grid;
-    place-items: center;
+    flex-shrink: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
     border: 2px solid var(--naranja);
     border-radius: 50%;
     color: var(--naranja);
@@ -317,15 +342,16 @@ nav a:hover {
 
 .bloque-5 {
     background: var(--gris);
-    display: grid;
-    grid-template-columns: 1fr 1fr;
+    display: flex;
     gap: 80px;
     align-items: center;
     padding: 90px 10%;
 }
 
 .bloque-5 .mini-1 {
-    display: grid;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
     gap: 20px;
 }
 
@@ -339,13 +365,14 @@ nav a:hover {
 }
 
 .bloque-5 > img {
-    width: 100%;
+    flex: 1;
+    min-width: 0;
     box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
 }
 
 .bloque-6 {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    display: flex;
+    flex-wrap: wrap;
     gap: 40px;
     padding: 80px 10%;
     text-align: center;
@@ -354,17 +381,20 @@ nav a:hover {
 .bloque-6 .mini-1,
 .bloque-6 .mini-2,
 .bloque-6 .mini-3 {
-    display: grid;
-    justify-items: center;
-    align-content: start;
+    flex: 1;
+    min-width: 220px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
     gap: 12px;
 }
 
 .bloque-6 span {
     width: 70px;
     height: 70px;
-    display: grid;
-    place-items: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
     border: 2px solid var(--naranja);
     border-radius: 50%;
     color: var(--naranja);
@@ -382,16 +412,18 @@ nav a:hover {
 
 .bloque-7 {
     background: var(--gris);
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    display: flex;
+    flex-wrap: wrap;
     gap: 25px;
-    align-items: end;
+    align-items: flex-end;
     padding: 80px 10%;
 }
 
 .bloque-7 .mini-1,
 .bloque-7 .mini-2,
 .bloque-7 .mini-3 {
+    flex: 1;
+    min-width: 220px;
     background: #fff;
 }
 
@@ -444,8 +476,8 @@ nav a:hover {
 }
 
 .bloque-8 {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    display: flex;
+    flex-wrap: wrap;
     gap: 40px;
     padding: 80px 10%;
 }
@@ -453,9 +485,11 @@ nav a:hover {
 .bloque-8 .mini-1,
 .bloque-8 .mini-2,
 .bloque-8 .mini-3 {
-    display: grid;
+    flex: 1;
+    min-width: 220px;
+    display: flex;
+    flex-direction: column;
     gap: 20px;
-    align-content: start;
 }
 
 .bloque-8 .mini-1 p,
@@ -468,16 +502,16 @@ nav a:hover {
 }
 
 .bloque-8 figure {
-    display: grid;
-    grid-template-columns: 56px 1fr;
-    gap: 12px;
+    display: flex;
     align-items: center;
+    gap: 12px;
     padding-left: 20px;
 }
 
 .bloque-8 figure img {
     width: 56px;
     height: 56px;
+    flex-shrink: 0;
     object-fit: cover;
     border-radius: 50%;
 }
@@ -495,8 +529,9 @@ nav a:hover {
     background: linear-gradient(rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.65)),
         url("../assest/images/banner.jpg") center / cover no-repeat #222;
     color: #fff;
-    display: grid;
-    justify-items: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
     text-align: center;
     gap: 20px;
     padding: 90px 10%;
@@ -523,19 +558,20 @@ nav a:hover {
 }
 
 .bloque-10 {
-    display: grid;
+    display: flex;
+    flex-direction: column;
     padding: 80px 10%;
 }
 
 .bloque-10 form {
-    grid-column: 1 / -1;
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 40px;
 }
 
 .bloque-10 .mini-1 {
-    display: grid;
+    display: flex;
+    flex-direction: column;
     gap: 15px;
 }
 
@@ -569,19 +605,113 @@ nav a:hover {
 footer {
     background: #111;
     color: #999;
-    display: grid;
-    justify-items: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
     gap: 12px;
     padding: 25px 10%;
     font-size: 12px;
 }
 
 footer div {
-    display: grid;
-    grid-auto-flow: column;
+    display: flex;
     gap: 18px;
 }
 
 footer img {
     width: 24px;
+}
+
+@media (max-width: 480px) {
+
+    nav {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+        padding: 15px 5%;
+    }
+
+    nav ul {
+        flex-wrap: wrap;
+        gap: 10px 18px;
+    }
+
+    .bloque-1,
+    .bloque-2,
+    .bloque-3,
+    .bloque-4,
+    .bloque-5 {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .bloque-1 .mini-1,
+    .bloque-1 .mini-2,
+    .bloque-2 .mini-1,
+    .bloque-2 .mini-2,
+    .bloque-3 .mini-1,
+    .bloque-3 .mini-2,
+    .bloque-3 > img,
+    .bloque-4 .mini-1,
+    .bloque-4 > img,
+    .bloque-5 .mini-1,
+    .bloque-5 > img {
+        flex: none;
+        width: 100%;
+    }
+
+    .bloque-2 {
+        padding: 25px 5%;
+    }
+
+    .bloque-2 .mini-2 {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .bloque-1,
+    .bloque-3,
+    .bloque-4,
+    .bloque-5,
+    .bloque-6,
+    .bloque-7,
+    .bloque-8,
+    .bloque-9,
+    .bloque-10 {
+        padding: 50px 5%;
+        gap: 30px;
+    }
+
+    .bloque-10 form {
+        grid-template-columns: 1fr;
+    }
+
+    footer {
+        padding: 25px 5%;
+    }
+
+    .bloque-1 h1 {
+        font-size: 36px;
+    }
+
+    .bloque-1 h2 {
+        font-size: 20px;
+    }
+
+    section > header h2,
+    .bloque-9 h2 {
+        font-size: 24px;
+    }
+
+    .bloque-7 header p {
+        font-size: 44px;
+    }
+
+    .bloque-3 .mini-1 ul {
+        display: flex;
+    }
+
+    .bloque-3 .mini-1 li {
+        flex: 1;
+        padding: 18px 8px;
+    }
 }
